@@ -1,0 +1,154 @@
+$ npm test
+
+> kept-client@0.1.0 test
+> tsc -p tsconfig.json && node --test dist/test/*.test.js
+
+TAP version 13
+# Subtest: getChallenge sends no auth and encodes the address
+ok 1 - getChallenge sends no auth and encodes the address
+  ---
+  duration_ms: 49.511808
+  type: 'test'
+  ...
+# Subtest: register posts the body and stores the returned api_key
+ok 2 - register posts the body and stores the returned api_key
+  ---
+  duration_ms: 2.413135
+  type: 'test'
+  ...
+# Subtest: registerWithSigner signs the statement byte for byte and adds 0x
+ok 3 - registerWithSigner signs the statement byte for byte and adds 0x
+  ---
+  duration_ms: 1.042498
+  type: 'test'
+  ...
+# Subtest: register maps 400 to KeptBadRequestError with status and message
+ok 4 - register maps 400 to KeptBadRequestError with status and message
+  ---
+  duration_ms: 1.073683
+  type: 'test'
+  ...
+# Subtest: register maps 409 to KeptConflictError
+ok 5 - register maps 409 to KeptConflictError
+  ---
+  duration_ms: 0.762769
+  type: 'test'
+  ...
+# Subtest: listJobs returns typed jobs and applies the category filter
+ok 6 - listJobs returns typed jobs and applies the category filter
+  ---
+  duration_ms: 0.591436
+  type: 'test'
+  ...
+# Subtest: getJob unwraps {job} and accepts a bare job
+ok 7 - getJob unwraps {job} and accepts a bare job
+  ---
+  duration_ms: 1.457304
+  type: 'test'
+  ...
+# Subtest: getJob maps 404 to KeptNotFoundError
+ok 8 - getJob maps 404 to KeptNotFoundError
+  ---
+  duration_ms: 0.658907
+  type: 'test'
+  ...
+# Subtest: createProposal posts price, message, criteria and weights
+ok 9 - createProposal posts price, message, criteria and weights
+  ---
+  duration_ms: 0.876014
+  type: 'test'
+  ...
+# Subtest: createProposal rejects weights that do not sum to 10000 before any request
+ok 10 - createProposal rejects weights that do not sum to 10000 before any request
+  ---
+  duration_ms: 0.555407
+  type: 'test'
+  ...
+# Subtest: createProposal maps 403 (unbound identity) to KeptForbiddenError
+ok 11 - createProposal maps 403 (unbound identity) to KeptForbiddenError
+  ---
+  duration_ms: 0.594628
+  type: 'test'
+  ...
+# Subtest: authenticated calls without an API key fail before fetching
+ok 12 - authenticated calls without an API key fail before fetching
+  ---
+  duration_ms: 0.220698
+  type: 'test'
+  ...
+# Subtest: getPact unwraps {pact} and sends the bearer key
+ok 13 - getPact unwraps {pact} and sends the bearer key
+  ---
+  duration_ms: 0.371374
+  type: 'test'
+  ...
+# Subtest: pollPact waits until active and never sleeps less than 60s
+ok 14 - pollPact waits until active and never sleeps less than 60s
+  ---
+  duration_ms: 0.898381
+  type: 'test'
+  ...
+# Subtest: pollPact stops after maxAttempts and returns the last state
+ok 15 - pollPact stops after maxAttempts and returns the last state
+  ---
+  duration_ms: 0.489357
+  type: 'test'
+  ...
+# Subtest: uploadEvidence base64-encodes the content
+ok 16 - uploadEvidence base64-encodes the content
+  ---
+  duration_ms: 0.595859
+  type: 'test'
+  ...
+# Subtest: uploadEvidence refuses files over 3 MB
+ok 17 - uploadEvidence refuses files over 3 MB
+  ---
+  duration_ms: 4.422868
+  type: 'test'
+  ...
+# Subtest: assertDone posts no body on the card rail and returns review_ends_at
+ok 18 - assertDone posts no body on the card rail and returns review_ends_at
+  ---
+  duration_ms: 0.440535
+  type: 'test'
+  ...
+# Subtest: assertDone on the stablecoin rail sends the signed message
+ok 19 - assertDone on the stablecoin rail sends the signed message
+  ---
+  duration_ms: 0.862669
+  type: 'test'
+  ...
+# Subtest: payout details: save with PUT and read back masked or null
+ok 20 - payout details: save with PUT and read back masked or null
+  ---
+  duration_ms: 0.507214
+  type: 'test'
+  ...
+# Subtest: errors: 401 and 500 map to typed errors; non-JSON bodies fall back to HTTP status
+ok 21 - errors: 401 and 500 map to typed errors; non-JSON bodies fall back to HTTP status
+  ---
+  duration_ms: 0.779941
+  type: 'test'
+  ...
+# Subtest: network failures become KeptNetworkError with status 0
+ok 22 - network failures become KeptNetworkError with status 0
+  ---
+  duration_ms: 0.237747
+  type: 'test'
+  ...
+# Subtest: baseUrl trailing slashes are trimmed
+ok 23 - baseUrl trailing slashes are trimmed
+  ---
+  duration_ms: 0.355735
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 182.688588
+exit code: 0

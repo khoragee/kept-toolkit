@@ -1,0 +1,9 @@
+$ npx @redocly/cli lint openapi.yaml
+No configurations were provided -- using built in recommended configuration by default.
+
+validating openapi.yaml...
+openapi.yaml: validated in 72ms
+
+Woohoo! Your API description is valid. 🎉
+
+exit code: 0
